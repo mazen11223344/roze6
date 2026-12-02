@@ -10,7 +10,7 @@ import android.content.pm.ResolveInfo
 import android.media.AudioManager
 import android.net.Uri
 import android.net.wifi.WifiManager
-import android.provider.ContactsContract
+import android.provider.ContactsContract.CommonDataKinds.Phone as CPhone
 import android.provider.MediaStore
 import android.provider.Settings
 import androidx.core.content.ContextCompat
@@ -196,9 +196,8 @@ object Actions {
             if (ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) return NO_PERM
             val q = toks(target).filter { it !in setOf("ب", "رقم", "لي") }
             if (q.isEmpty()) return null
-            val P = ContactsContract.CommonDataKinds.Phone
             var bestScore = 0
-            ctx.contentResolver.query(P.CONTENT_URI, arrayOf(P.DISPLAY_NAME, P.NUMBER), null, null, null)?.use { c ->
+            ctx.contentResolver.query(CPhone.CONTENT_URI, arrayOf(CPhone.DISPLAY_NAME, CPhone.NUMBER), null, null, null)?.use { c ->
                 while (c.moveToNext()) {
                     val n = c.getString(0) ?: continue
                     val sc = score(q, n)
