@@ -75,7 +75,7 @@ object Phone {
     fun dateText(): String = SimpleDateFormat("EEEE d MMMM yyyy", Locale("ar")).format(Date())
 
     fun listenerEnabled(c: Context): Boolean =
-        NotificationManagerCompat.getEnabledListenerPackageNames(c).contains(c.packageName)
+        NotificationManagerCompat.getEnabledListenerPackages(c).contains(c.packageName)
 }
 
 /** مخزن الإشعارات المحلي (آخر 40 إشعاراً) ليبقى متاحاً بدون إنترنت. */
