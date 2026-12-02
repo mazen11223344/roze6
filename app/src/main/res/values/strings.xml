@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">روز</string>
+    <string name="access_desc">تسمح لروز بقراءة الشاشة والضغط والكتابة وإغلاق التطبيقات لتنفيذ أوامرك الصوتية.</string>
+</resources>
